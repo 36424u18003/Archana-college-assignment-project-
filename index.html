@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Assignment Submission Tracker</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f6f9;
+padding:30px;
+}
+
+.container{
+width:90%;
+max-width:900px;
+margin:auto;
+background:#fff;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+color:#2c3e50;
+}
+
+form{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:10px;
+margin-bottom:20px;
+}
+
+input,select,button{
+padding:10px;
+font-size:16px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+background:#34495e;
+color:white;
+cursor:pointer;
+border:none;
+}
+
+button:hover{
+background:#2c3e50;
+}
+
+.dashboard{
+display:flex;
+justify-content:space-around;
+margin-bottom:20px;
+font-weight:bold;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#34495e;
+color:white;
+padding:15px;
+}
+
+td{
+padding:15px;
+text-align:center;
+border-bottom:1px solid #ddd;
+}
+
+.submitted{
+color:#2ecc71;
+font-weight:bold;
+}
+
+.pending{
+color:#f39c12;
+font-weight:bold;
+}
+
+.late{
+color:#e74c3c;
+font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>College Assignment Submission Tracker</h2>
+
+<form id="assignmentForm">
+<input type="text" id="title" placeholder="Assignment Title" required>
+
+<input type="text" id="subject" placeholder="Subject" required>
+
+<input type="date" id="date" required>
+
+<select id="status">
+<option>Submitted</option>
+<option>Pending</option>
+<option>Late</option>
+</select>
+
+<button type="submit">Add Assignment</button>
+</form>
+
+<div class="dashboard">
+<div>Submitted: <span id="submitted">0</span></div>
+<div>Pending: <span id="pending">0</span></div>
+<div>Late: <span id="late">0</span></div>
+</div>
+
+<table>
+
+<thead>
+<tr>
+<th>Title</th>
+<th>Subject</th>
+<th>Due Date</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="tableBody">
+
+<tr>
+<td>Project</td>
+<td>Tamil</td>
+<td>2026-06-26</td>
+<td class="submitted">Submitted</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+let submitted=1;
+let pending=0;
+let late=0;
+
+document.getElementById("submitted").innerHTML=submitted;
+
+document.getElementById("assignmentForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let title=document.getElementById("title").value;
+let subject=document.getElementById("subject").value;
+let date=document.getElementById("date").value;
+let status=document.getElementById("status").value;
+
+let table=document.getElementById("tableBody");
+
+let row=table.insertRow();
+
+row.insertCell(0).innerHTML=title;
+row.insertCell(1).innerHTML=subject;
+row.insertCell(2).innerHTML=date;
+
+let statusCell=row.insertCell(3);
+
+if(status=="Submitted"){
+statusCell.innerHTML="<span class='submitted'>Submitted</span>";
+submitted++;
+}
+
+if(status=="Pending"){
+statusCell.innerHTML="<span class='pending'>Pending</span>";
+pending++;
+}
+
+if(status=="Late"){
+statusCell.innerHTML="<span class='late'>Late</span>";
+late++;
+}
+
+document.getElementById("submitted").innerHTML=submitted;
+document.getElementById("pending").innerHTML=pending;
+document.getElementById("late").innerHTML=late;
+
+document.getElementById("assignmentForm").reset();
+
+});
+
+</script>
+
+</body>
+</html>
